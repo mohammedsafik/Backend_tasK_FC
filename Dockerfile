@@ -1,22 +1,15 @@
-# Step 1: Build the application using Maven
-FROM maven:3.9.6-eclipse-temurin-17 AS build
+# Use an official OpenJDK runtime as a base image
+# FROM openjdk:17-jdk-slim
+FROM eclipse-temurin:17-jdk-jammy
 
-WORKDIR /app
-COPY pom.xml .
-COPY src ./src
-
-RUN mvn clean package -DskipTests
-
-# Step 2: Run the application using JDK
-FROM eclipse-temurin:17-jdk-alpine
-
+# Set working directory
 WORKDIR /app
 
-# Copy only the JAR file from the build stage
-COPY --from=build /app/target/*.jar app.jar
+# Copy the jar file into the container
+COPY target/*.jar app.jar
 
-# Expose the port your Spring Boot app runs on (default: 8080)
-EXPOSE 8081
+# Expose port (default Spring Boot port)
+EXPOSE 8080
 
-# Run the jar
+# Command to run the jar
 ENTRYPOINT ["java", "-jar", "app.jar"]
