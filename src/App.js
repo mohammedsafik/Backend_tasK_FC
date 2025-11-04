@@ -14,7 +14,7 @@ function App() {
   
 
   return (
-    <Router basename="/QuickCommerce">
+    <Router >
       <Routes>
         {/* 🌍 Landing Page or Home based on token */}
         <Route

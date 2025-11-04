@@ -129,6 +129,8 @@ function AllProducts() {
         setProducts(data.content || []);
         setTotalPages(data.totalPages || 0);
       } catch (error) {
+
+        
         console.error("Error fetching products:", error);
       } finally {
         setLoading(false);

@@ -1,67 +1,3 @@
-// import { useNavigate } from "react-router-dom";
-// import { useState } from "react";
-
-// function Navbar() {
-//   const navigate = useNavigate();
-//   const [searchTerm, setSearchTerm] = useState("");
-
-//   const handleSignOut = () => {
-//     localStorage.removeItem("token");
-//     window.location.href = "/QuickCommerce";
-//     navigate("/QuickCommerce");
-//   };
-
-
-//   const haALL = () => {
-//     navigate("/all-products");
-//   }
-
-//   const handleSearch = (e) => {
-//     e.preventDefault();
-//     if (searchTerm.trim()) {
-//       navigate(`/search/${searchTerm.trim()}`);
-//       setSearchTerm("");
-//     }
-//   };
-
-//   return (
-//     <nav className="navbar navbar-expand-lg navbar-dark bg-dark px-4">
-//       <a className="navbar-brand fw-bold text-white" href="/QuickCommerce">
-//         QuickCommerce
-//       </a>
-
-//       <div className="collapse navbar-collapse">
-//         <form className="d-flex mx-auto" style={{ width: "50%" }} onSubmit={handleSearch}>
-//           <input
-//             className="form-control me-2"
-//             type="search"
-//             placeholder="Search products..."
-//             aria-label="Search"
-//             value={searchTerm}
-//             onChange={(e) => setSearchTerm(e.target.value)}
-//           />
-//           <button className="btn btn-outline-light" type="submit">
-//             Search
-//           </button>
-//         </form>
-
-//         <ul className="navbar-nav ms-auto">
-//           <li className="nav-item">
-//             <button className="btn btn-outline-light" type="submit" onClick={haALL}>All products</button>
-//           </li>
-//           <li className="nav-item">
-//             <button className="btn btn-danger ms-3" onClick={handleSignOut}>
-//               Sign Out
-//             </button>
-//           </li>
-//         </ul>
-//       </div>
-//     </nav>
-//   );
-// }
-
-// export default Navbar;
-
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -121,7 +57,7 @@ function Navbar() {
           {/* Logo */}
           <a
             className="navbar-brand fw-bold fs-4 text-primary d-flex align-items-center gap-2"
-            href="/QuickCommerce"
+            href="/"
             style={{ letterSpacing: "0.5px", textDecoration: "none" }}
           >
             <i className="bi bi-bag-check-fill fs-5 text-primary"></i>
